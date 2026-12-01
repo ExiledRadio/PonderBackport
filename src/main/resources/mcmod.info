@@ -9,7 +9,7 @@
   "updateUrl": "",
   "authorList": ["${mod_author}"],
   "credits": "${mod_credits}",
-  "logoFile": "",
+  "logoFile": "assets/ponder/textures/gui/logo.png",
   "screenshots": [],
   "dependencies": []
 }

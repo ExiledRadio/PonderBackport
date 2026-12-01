@@ -102,6 +102,14 @@ if (!project.hasProperty('selftest')) {
 	}
 }
 
+// MIT: the notices of this port, Ponder and PonderJS ship inside the jar.
+jar {
+	from(projectDir) {
+		include 'LICENSE', 'LICENSE.create', 'LICENSE.ponderjs'
+		into 'META-INF'
+	}
+}
+
 // -PrunJars=<jar>[;<jar>...]: extra jars on the runClient class path, for coremods that must load before
 // eclipse/mods is read (MixinBooter + GroovyScript's MCP-named uberdev jar for the script self-test).
 if (project.hasProperty('runJars')) {
