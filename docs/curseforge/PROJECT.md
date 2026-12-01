@@ -33,14 +33,15 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 ## Images
 
 Uploaded to the project's Media tab (project 1843915). DESCRIPTION.md links the hosted copies
-(`media.forgecdn.net/attachments/2310/421..427`, the `-v2` uploads of 2026-12-01). The first uploads
+(`media.forgecdn.net/attachments/2310/421..427`, the `-v2` uploads of 2026-12-01; Hold [W] is
+2310/442, retaken in daytime on terrain without the HUD). The first uploads
 (2310/239..245) were written by Pillow's animated save and showed black noise in browsers; see
 tools/gifwrite.py. CurseForge takes images up to 2 MB; all are under it, 854 px wide (the finale 560 px at 10 fps).
 
 | File | Length | Where |
 |---|---|---|
 | `showcase-finale.gif` | 7.6 s (10 fps) | top of the page, under the summary: the whole showcase turning, "All built on Backport Core" |
-| `hold-to-ponder.gif` | 5.6 s | For players: inventory tooltip, Hold [W] fills, the scene opens |
+| `hold-to-ponder.gif` | 5.4 s | For players: inventory tooltip at noon in a forest (seed 1, no HUD), Hold [W] fills, the scene opens |
 | `groovy-lamp.gif` | 7.1 s | For modpack makers: the redstone lamp scene from the GroovyScript example in SCRIPTING.md |
 | `showcase-village.gif` | 9.8 s | For mod authors: Village & Pillage campfire lit, Buzzy Bees |
 | `showcase-trails-nether.gif` | 7.8 s | For mod authors: Trails & Tales cherry grove, Nether Update |

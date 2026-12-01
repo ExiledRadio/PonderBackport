@@ -83,14 +83,24 @@ public class GifClips {
 			} catch (Exception e) {
 				Ponder.LOGGER.warn("delete world", e);
 			}
-			mc.launchIntegratedServer(WORLD, WORLD, new WorldSettings(1L, GameType.SURVIVAL, false, false, WorldType.FLAT));
+			// a real terrain spot (seed from -Dponder.gif.seed), not superflat: the inventory clip shows the world around it
+			long seed = Long.getLong("ponder.gif.seed", 1L);
+			mc.launchIntegratedServer(WORLD, WORLD, new WorldSettings(seed, GameType.SURVIVAL, false, false, WorldType.DEFAULT));
 			return true;
 		});
 		steps.add(() -> mc.world != null && mc.player != null);
-		waitTicks(80);
+		waitTicks(200);
 		steps.add(() -> {
 			PonderIndex.addPlugin(new BackportShowcase());
 			mc.getIntegratedServer().setDifficultyForAllWorlds(net.minecraft.world.EnumDifficulty.PEACEFUL);
+			// noon and a clear sky behind the inventory
+			net.minecraft.world.WorldServer overworld = mc.getIntegratedServer().worlds[0];
+			overworld.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
+			overworld.setWorldTime(6000);
+			overworld.getWorldInfo().setRaining(false);
+			overworld.getWorldInfo().setThundering(false);
+			mc.player.rotationPitch = Float.parseFloat(System.getProperty("ponder.gif.pitch", "12"));
+			mc.player.rotationYaw = Float.parseFloat(System.getProperty("ponder.gif.yaw", "0"));
 			EntityPlayer player = mc.player;
 			player.inventory.clear();
 			String[] row = {"villagerbackport:barrel", "villagerbackport:lantern", "buzzybeesbackport:beehive",
@@ -208,6 +218,13 @@ public class GifClips {
 		}
 	}
 
+	/** No hearts or hotbar under the screens: 1.12 draws the HUD whenever a screen is open, hideGUI or not. */
+	@SubscribeEvent
+	public void onOverlay(net.minecraftforge.client.event.RenderGameOverlayEvent.Pre event) {
+		if (event.getType() == net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType.ALL)
+			event.setCanceled(true);
+	}
+
 	@SubscribeEvent
 	public void onRender(TickEvent.RenderTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || !recording)
@@ -237,6 +254,12 @@ public class GifClips {
 
 		HoverInventory(EntityPlayer player) {
 			super(player);
+		}
+
+		/** A lighter dim than vanilla's, so the world around the inventory stays bright in the GIF. */
+		@Override
+		public void drawDefaultBackground() {
+			drawGradientRect(0, 0, width, height, 0x30101010, 0x40101010);
 		}
 
 		@Override

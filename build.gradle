@@ -98,6 +98,11 @@ if (project.hasProperty('selftest')) {
 	// -Pselftest=gif records the CurseForge GIF frames instead (tools/make_gifs.py), in a 1280x720 window.
 	if (project.property('selftest') == 'gif') {
 		runClient.systemProperty 'ponder.gif', 'true'
+		// -PgifSeed / -PgifYaw / -PgifPitch pick the world and view behind the inventory clip
+		['gifSeed': 'ponder.gif.seed', 'gifYaw': 'ponder.gif.yaw', 'gifPitch': 'ponder.gif.pitch'].each { prop, sys ->
+			if (project.hasProperty(prop))
+				runClient.systemProperty sys, project.property(prop).toString()
+		}
 		runClient.args '--width', '1280', '--height', '720'
 	}
 }

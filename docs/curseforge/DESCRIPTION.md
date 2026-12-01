@@ -12,7 +12,7 @@ An unofficial port of [Ponder](https://github.com/Creators-of-Create/Ponder), th
 
 ## For players
 
-![Hold W to Ponder](https://media.forgecdn.net/attachments/2310/422/hold-to-ponder-v2-gif.gif)
+![Hold W to Ponder](https://media.forgecdn.net/attachments/2310/442/hold-to-ponder-day-gif.gif)
 
 *   Items with scenes show **Hold [W] to Ponder** in their tooltip. Hold the key to open their scenes. The key can be rebound under Controls.
 *   Works in any screen that shows item tooltips, JEI and HEI included.
