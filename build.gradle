@@ -95,6 +95,11 @@ reobfJar.outputs.upToDateWhen { false }
 if (project.hasProperty('selftest')) {
 	sourceSets.main.java.srcDir 'src/selftest/java'
 	runClient.systemProperty 'ponder.selftest', 'true'
+	// -Pselftest=gif records the CurseForge GIF frames instead (tools/make_gifs.py), in a 1280x720 window.
+	if (project.property('selftest') == 'gif') {
+		runClient.systemProperty 'ponder.gif', 'true'
+		runClient.args '--width', '1280', '--height', '720'
+	}
 }
 if (!project.hasProperty('selftest')) {
 	jar {

@@ -32,8 +32,21 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 
 ## Images
 
-Upload in the Media tab, then link them in the description:
+Upload the GIFs in `media/` in the Media tab, then replace each `MEDIA_URL/<name>.gif` in DESCRIPTION.md
+with the address CurseForge gives that upload. All are under 4 MB, 854 px wide (the finale 640 px).
 
-- `eclipse/screenshots/ponder-showcase-*.png` (a scene in progress)
-- `eclipse/screenshots/ponder-index.png` (the index)
-- a tooltip with "Hold [W] to Ponder" (needs a new screenshot)
+| File | Length | Where |
+|---|---|---|
+| `showcase-finale.gif` | 7.6 s | top of the page, under the summary: the whole showcase turning, "All built on Backport Core" |
+| `hold-to-ponder.gif` | 5.6 s | For players: inventory tooltip, Hold [W] fills, the scene opens |
+| `groovy-lamp.gif` | 7.1 s | For modpack makers: the redstone lamp scene from the GroovyScript example in SCRIPTING.md |
+| `showcase-village.gif` | 9.8 s | For mod authors: Village & Pillage campfire lit, Buzzy Bees |
+| `showcase-trails-nether.gif` | 7.8 s | For mod authors: Trails & Tales cherry grove, Nether Update |
+| `showcase-aquatic-wild.gif` | 7.8 s | spare: Update Aquatic and Wild Update, for the gallery |
+
+Remake them: `gradlew runClient -Pselftest=gif` with the backport dev jars and the GroovyScript run jars
+(see the self-test line in the project notes), then `python -I tools/make_gifs.py`. Rebuild without
+`-Pselftest` afterwards.
+
+The showcase scene is a dev-only scene (`src/selftest`, schematic in `eclipse/ponder/`); the released mod
+does not contain it.

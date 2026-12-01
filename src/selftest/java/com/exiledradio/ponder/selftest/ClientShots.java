@@ -45,6 +45,10 @@ public class ClientShots {
 	private int pass, fail;
 
 	public static void start() {
+		if (Boolean.getBoolean("ponder.gif")) {
+			GifClips.start();
+			return;
+		}
 		ClientShots shots = new ClientShots();
 		shots.build();
 		MinecraftForge.EVENT_BUS.register(shots);

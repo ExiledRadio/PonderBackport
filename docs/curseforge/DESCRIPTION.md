@@ -2,6 +2,8 @@
 
 **Create's Ponder for 1.12.2: hold [W] on an item to watch animated scenes that explain it.**
 
+![The backport showcase scene](MEDIA_URL/showcase-finale.gif)
+
 An unofficial port of [Ponder](https://github.com/Creators-of-Create/Ponder), the scene system from Create. It is a library: on its own it adds no scenes. Mods add scenes with a Java API that matches modern Ponder's, and modpacks add them with GroovyScript or CraftTweaker.
 
 > 💬 **[Join the Discord](https://discord.gg/kxQvMDJBTN)** for bug reports and questions.
@@ -9,6 +11,8 @@ An unofficial port of [Ponder](https://github.com/Creators-of-Create/Ponder), th
 ***
 
 ## For players
+
+![Hold W to Ponder](MEDIA_URL/hold-to-ponder.gif)
 
 *   Items with scenes show **Hold [W] to Ponder** in their tooltip. Hold the key to open their scenes. The key can be rebound under Controls.
 *   Works in any screen that shows item tooltips, JEI and HEI included.
@@ -19,6 +23,8 @@ An unofficial port of [Ponder](https://github.com/Creators-of-Create/Ponder), th
 ***
 
 ## For modpack makers
+
+![A scene from a GroovyScript script](MEDIA_URL/groovy-lamp.gif)
 
 *   Scenes from **GroovyScript** or **CraftTweaker**, shaped like PonderJS: pick an item, give the scene an id, a title and a schematic, and write it as a function.
 *   `/ponder export <name> <x1> <y1> <z1> <x2> <y2> <z2>` saves a region of your world as a scene's schematic. No size limit; tile entity data is kept in single player.
@@ -32,6 +38,8 @@ Guide: [SCRIPTING.md](https://github.com/ExiledRadio/PonderLegacy/blob/main/docs
 ***
 
 ## For mod authors
+
+![Village & Pillage and Buzzy Bees](MEDIA_URL/showcase-village.gif) ![Trails & Tales and the Nether Update](MEDIA_URL/showcase-trails-nether.gif)
 
 *   The API mirrors `net.createmod.ponder.api`: `PonderPlugin`, `SceneBuilder`, `SceneBuildingUtil`, storyboards, tags and shared text, with the same names and call order. Most modern scene code copies across with 1.12's type names (`IBlockState`, `Vec3d`, `EnumFacing`).
 *   Schematics are vanilla structure-block `.nbt` files at `assets/<modid>/ponder/`.
