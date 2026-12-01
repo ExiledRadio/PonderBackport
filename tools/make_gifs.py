@@ -3,16 +3,18 @@
 Usage: python -I tools/make_gifs.py [frames dir] [out dir] [width] [fps]
 Defaults: eclipse/gifframes, docs/curseforge/media, 854, 20. Needs Pillow.
 Each clip picks, for every 1/fps second, the recorded frame nearest in time, and gets one palette made
-from a spread of its frames (no dithering: the UI is flat colors and dither noise costs size). After
-the first frame, pixels that did not change are written transparent, which keeps scattered small changes
-(a ticking progress bar, a flickering flame) from costing whole frames.
+from a spread of its frames (no dithering: the UI is flat colors and dither noise costs size), written by
+tools/gifwrite.py: unchanged pixels transparent, every frame on the one global table. Never Pillow's
+animated save: it remaps later frames' tables and the transparent pixels turn to black noise in browsers.
 """
 import csv
 import os
 import sys
 
-import numpy
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gifwrite import write_gif  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRAMES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "eclipse", "gifframes")
@@ -45,7 +47,7 @@ CLIPS = {
 
 # CurseForge's Media tab takes images up to 2 MB. The finale turns the whole scene, so every frame
 # changes: it is made smaller and at 10 fps to fit.
-CLIP_WIDTH = {"showcase-finale": 640}
+CLIP_WIDTH = {"showcase-finale": 560}
 CLIP_FPS = {"showcase-finale": 10}
 
 
@@ -78,24 +80,8 @@ def main():
         for n in frames:
             im = Image.open(os.path.join(FRAMES, "%05d.png" % n)).convert("RGB")
             images.append(im.resize((width, round(im.height * width / im.width)), Image.LANCZOS))
-        sample = images[::max(1, len(images) // 16)]
-        mosaic = Image.new("RGB", (width, images[0].height * len(sample)))
-        for i, im in enumerate(sample):
-            mosaic.paste(im, (0, i * im.height))
-        palette = mosaic.quantize(255, method=Image.MEDIANCUT)
-        out, prev = [], None
-        for im in images:
-            idx = numpy.array(im.quantize(palette=palette, dither=Image.NONE))
-            frame = idx.copy()
-            if prev is not None:
-                frame[idx == prev] = 255
-            prev = idx
-            p = Image.fromarray(frame, "P")
-            p.putpalette(palette.getpalette()[:255 * 3] + [0, 0, 0])
-            out.append(p)
         gif = os.path.join(OUT, name + ".gif")
-        out[0].save(gif, save_all=True, append_images=out[1:], duration=1000 // fps, loop=0, optimize=False,
-                    transparency=255, disposal=1)
+        write_gif(images, gif, 1000 / fps)
         print("%s: %d frames, %.1f s, %.2f MB" % (name, len(frames), len(frames) / fps, os.path.getsize(gif) / 1e6))
 
 if __name__ == "__main__":

@@ -32,8 +32,10 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 
 ## Images
 
-Uploaded to the project's Media tab (project 1843915) on 2026-12-01; DESCRIPTION.md links the hosted
-copies (`media.forgecdn.net/attachments/2310/239..245`). CurseForge takes images up to 2 MB; all are under it, 854 px wide (the finale 640 px at 10 fps).
+Uploaded to the project's Media tab (project 1843915). DESCRIPTION.md links the hosted copies
+(`media.forgecdn.net/attachments/2310/421..427`, the `-v2` uploads of 2026-12-01). The first uploads
+(2310/239..245) were written by Pillow's animated save and showed black noise in browsers; see
+tools/gifwrite.py. CurseForge takes images up to 2 MB; all are under it, 854 px wide (the finale 560 px at 10 fps).
 
 | File | Length | Where |
 |---|---|---|
