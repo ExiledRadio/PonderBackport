@@ -1,4 +1,4 @@
-// Ponder Legacy self-test: a CraftTweaker scene.
+// Ponder Backport self-test: a CraftTweaker scene.
 import mods.ponder.Ponder;
 import mods.ponder.Scene;
 import mods.ponder.SceneUtil;

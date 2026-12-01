@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 public class Ponder {
 
 	public static final String MOD_ID = "ponder";
-	public static final String NAME = "Ponder Legacy";
+	public static final String NAME = "Ponder Backport";
 	public static final String VERSION = "@VERSION@";
 	public static final Logger LOGGER = LogManager.getLogger(NAME);
 

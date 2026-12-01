@@ -1,4 +1,4 @@
-// Ponder Legacy self-test: a GroovyScript scene, written the way PonderJS scenes are.
+// Ponder Backport self-test: a GroovyScript scene, written the way PonderJS scenes are.
 
 mods.ponder.createTag('modpack:lighting', item('minecraft:redstone_lamp'), 'Lighting',
     'Blocks that give off light', item('minecraft:redstone_lamp'), item('minecraft:torch'))

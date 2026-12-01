@@ -43,7 +43,7 @@ public final class PackFolder {
 					.getBytes(StandardCharsets.UTF_8));
 			File readme = new File(root, "README.txt");
 			if (!readme.exists())
-				Files.write(readme.toPath(), ("Ponder Legacy pack folder. Everything here is loaded as a resource pack.\n\n"
+				Files.write(readme.toPath(), ("Ponder Backport pack folder. Everything here is loaded as a resource pack.\n\n"
 					+ "Schematics: assets/<namespace>/ponder/<path>.nbt (vanilla structure-block format).\n"
 					+ "  Save one with: /ponder export <name> <x1> <y1> <z1> <x2> <y2> <z2>\n"
 					+ "Text:       assets/<namespace>/lang/en_us.lang\n"

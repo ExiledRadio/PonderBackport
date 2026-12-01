@@ -1,4 +1,4 @@
-# Ponder Legacy
+# Ponder Backport
 
 An **unofficial** 1.12.2 (Forge 14.23.5) port of [Ponder](https://github.com/Creators-of-Create/Ponder), the
 "Hold [W] to Ponder" scene system from Create. Hover an item with scenes, hold **W**, and watch animated

@@ -1,4 +1,4 @@
-# Ponder Legacy
+# Ponder Backport
 
 **Create's Ponder for 1.12.2: hold [W] on an item to watch animated scenes that explain it.**
 
@@ -33,7 +33,7 @@ An unofficial port of [Ponder](https://github.com/Creators-of-Create/Ponder), th
 *   `/ponder lang modpack` writes every scene's English text to a ready-to-translate lang file.
 *   `/ponder reload` re-reads everything. With GroovyScript, `/gs reload` rebuilds the scenes too.
 
-Guide: [SCRIPTING.md](https://github.com/ExiledRadio/PonderLegacy/blob/main/docs/SCRIPTING.md)
+Guide: [SCRIPTING.md](https://github.com/ExiledRadio/PonderBackport/blob/main/docs/SCRIPTING.md)
 
 ***
 

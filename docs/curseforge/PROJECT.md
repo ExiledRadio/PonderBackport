@@ -4,14 +4,14 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 
 | Field | Value |
 |---|---|
-| Name | Ponder Legacy |
-| Slug | `ponder-legacy` (check it is free; the mod's `url` in gradle.properties should then point at it) |
+| Name | Ponder Backport |
+| Slug | `ponder-backport` ("Ponder Legacy" is taken by wu_xiao_ya's port; Re Ponder Legacy also uses that name in game) |
 | Summary | Create's Ponder for 1.12.2: hold [W] on an item to watch animated scenes that explain it. |
 | Description | Paste `DESCRIPTION.md` (markdown editor) |
 | Main category | API and Library |
 | Other categories | Utility & QoL, Map and Information |
 | License | MIT License |
-| Source | the GitHub repository, once it exists (none yet; DESCRIPTION.md links `ExiledRadio/PonderLegacy`) |
+| Source | https://github.com/ExiledRadio/PonderBackport |
 | Issues | GitHub issues of that repository, or leave blank |
 | Discord | https://discord.gg/kxQvMDJBTN |
 | Logo | `icon.png` (512x512, family style, made by `tools/make_icon.py`) |
@@ -20,8 +20,8 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 
 | Field | Value |
 |---|---|
-| File | `build/libs/PonderLegacy-1.0.0.jar` (not `-sources`) |
-| Display name | Ponder Legacy 1.0.0 |
+| File | `build/libs/PonderBackport-1.0.0.jar` (not `-sources`) |
+| Display name | Ponder Backport 1.0.0 |
 | Release type | Release (or Beta for a tester round) |
 | Game version | 1.12.2 |
 | Mod loader | Forge |

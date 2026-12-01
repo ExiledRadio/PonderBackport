@@ -1,4 +1,4 @@
-# Ponder Legacy: design
+# Ponder Backport: design
 
 An unofficial 1.12.2 (Forge 14.23.5) port of Create's **Ponder**: hold **[W]** on an item's tooltip
 to open animated, scripted scenes that explain it. Ported from the standalone Ponder library
@@ -15,7 +15,7 @@ across with only type renames (`BlockState` → `IBlockState`, `Vec3` → `Vec3d
 | | |
 |---|---|
 | Mod id | `ponder` (same as modern Ponder, so asset paths and UI lang keys match: `ponder.ui.*`, `assets/ponder/textures/gui/widgets.png`) |
-| Name | Ponder Legacy |
+| Name | Ponder Backport |
 | Package | `com.exiledradio.ponder` |
 | Public API | `com.exiledradio.ponder.api.*`, laid out like `net.createmod.ponder.api.*` |
 | Sides | Client does all the work. Safe on a server (no-op), so modpacks can ship one mod list and scripts can call it on both sides. |

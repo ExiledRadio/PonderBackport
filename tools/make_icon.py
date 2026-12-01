@@ -1,4 +1,4 @@
-"""CurseForge icon for Ponder Legacy, in the family style.
+"""CurseForge icon for Ponder Backport, in the family style.
 
 Same parts as the backport icons: 512px squircle, near-black radial background tinted by the subject,
 one centered flat subject with soft gradients and no outlines, eight lavender four-point sparkles in the

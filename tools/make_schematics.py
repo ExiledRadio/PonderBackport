@@ -57,7 +57,7 @@ def structure(size, blocks):
         "palette": (TAG_LIST, (TAG_COMPOUND, palette)),
         "blocks": (TAG_LIST, (TAG_COMPOUND, entries)),
         "entities": (TAG_LIST, (TAG_COMPOUND, [])),
-        "author": (TAG_STRING, "Ponder Legacy"),
+        "author": (TAG_STRING, "Ponder Backport"),
     }
     out = bytearray()
     out += struct.pack(">b", TAG_COMPOUND)
