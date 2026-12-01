@@ -14,7 +14,7 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 | Source | the GitHub repository, once it exists (none yet; DESCRIPTION.md links `ExiledRadio/PonderLegacy`) |
 | Issues | GitHub issues of that repository, or leave blank |
 | Discord | https://discord.gg/kxQvMDJBTN |
-| Logo | 400x400 PNG of our own. Do not use Ponder's block icon: the page would look like the official Ponder project. |
+| Logo | `icon.png` (512x512, family style, made by `tools/make_icon.py`) |
 
 ## First file
 
