@@ -32,12 +32,12 @@ What to fill in on curseforge.com > Create a Project (Minecraft > Mods).
 
 ## Images
 
-Upload the GIFs in `media/` in the Media tab, then replace each `MEDIA_URL/<name>.gif` in DESCRIPTION.md
-with the address CurseForge gives that upload. All are under 4 MB, 854 px wide (the finale 640 px).
+Uploaded to the project's Media tab (project 1843915) on 2026-12-01; DESCRIPTION.md links the hosted
+copies (`media.forgecdn.net/attachments/2310/239..245`). CurseForge takes images up to 2 MB; all are under it, 854 px wide (the finale 640 px at 10 fps).
 
 | File | Length | Where |
 |---|---|---|
-| `showcase-finale.gif` | 7.6 s | top of the page, under the summary: the whole showcase turning, "All built on Backport Core" |
+| `showcase-finale.gif` | 7.6 s (10 fps) | top of the page, under the summary: the whole showcase turning, "All built on Backport Core" |
 | `hold-to-ponder.gif` | 5.6 s | For players: inventory tooltip, Hold [W] fills, the scene opens |
 | `groovy-lamp.gif` | 7.1 s | For modpack makers: the redstone lamp scene from the GroovyScript example in SCRIPTING.md |
 | `showcase-village.gif` | 9.8 s | For mod authors: Village & Pillage campfire lit, Buzzy Bees |

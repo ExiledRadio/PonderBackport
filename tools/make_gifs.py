@@ -43,11 +43,13 @@ CLIPS = {
 }
 
 
-# The finale turns the whole scene, so every frame changes; it is kept smaller to stay under 5 MB.
+# CurseForge's Media tab takes images up to 2 MB. The finale turns the whole scene, so every frame
+# changes: it is made smaller and at 10 fps to fit.
 CLIP_WIDTH = {"showcase-finale": 640}
+CLIP_FPS = {"showcase-finale": 10}
 
 
-def pick(rows, first, last):
+def pick(rows, first, last, fps):
     start = next(i for i, r in enumerate(rows) if first(r))
     end = max(i for i, r in enumerate(rows) if last(r))
     span = rows[start:end + 1]
@@ -58,7 +60,7 @@ def pick(rows, first, last):
         while j + 1 < len(span) and abs(span[j + 1]["ms"] - t) <= abs(span[j]["ms"] - t):
             j += 1
         out.append(span[j]["frame"])
-        t += 1000 / FPS
+        t += 1000 / fps
     return out
 
 
@@ -69,7 +71,8 @@ def main():
     for name, (first, last) in CLIPS.items():
         if only and name not in only:
             continue
-        frames = pick(rows, first, last)
+        fps = CLIP_FPS.get(name, FPS)
+        frames = pick(rows, first, last, fps)
         width = CLIP_WIDTH.get(name, WIDTH)
         images = []
         for n in frames:
@@ -91,9 +94,9 @@ def main():
             p.putpalette(palette.getpalette()[:255 * 3] + [0, 0, 0])
             out.append(p)
         gif = os.path.join(OUT, name + ".gif")
-        out[0].save(gif, save_all=True, append_images=out[1:], duration=1000 // FPS, loop=0, optimize=False,
+        out[0].save(gif, save_all=True, append_images=out[1:], duration=1000 // fps, loop=0, optimize=False,
                     transparency=255, disposal=1)
-        print("%s: %d frames, %.1f s, %.2f MB" % (name, len(frames), len(frames) / FPS, os.path.getsize(gif) / 1e6))
+        print("%s: %d frames, %.1f s, %.2f MB" % (name, len(frames), len(frames) / fps, os.path.getsize(gif) / 1e6))
 
 if __name__ == "__main__":
     main()
